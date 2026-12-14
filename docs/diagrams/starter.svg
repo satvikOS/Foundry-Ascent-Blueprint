@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 365" role="img" aria-label="Runnable starter">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#718299"/></marker>
+</defs>
+<style>text{font-family:system-ui,sans-serif;fill:#283347} .title{font-size:16px;font-weight:650} .small{font-size:12.5px;fill:#4a5a70} .heading{font-size:27px;font-weight:700}</style>
+<rect width="1130" height="365" rx="16" fill="#f0f4f8"/>
+<text x="30" y="46" class="heading">Runnable starter</text>
+<text x="30" y="71" class="small">A single origin and a durable SQLite file · offline by default</text>
+<path d="M280 166H345" fill="none" stroke="#72829b" stroke-width="2"  marker-end="url(#arrow)"/><path d="M595 166H678" fill="none" stroke="#72829b" stroke-width="2"  marker-end="url(#arrow)"/><path d="M470 200V253" fill="none" stroke="#72829b" stroke-width="2"  marker-end="url(#arrow)"/><path d="M595 189H636V287H678" fill="none" stroke="#718e82" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="35" y="132" width="245" height="68" rx="10" fill="#fff" stroke="#bdcada"/><text x="51" y="161" class="title">Browser</text><text x="51" y="181" class="small">HTML, CSS and vanilla JS</text><rect x="345" y="132" width="250" height="68" rx="10" fill="#fff" stroke="#bdcada"/><text x="361" y="161" class="title">Python HTTP app</text><text x="361" y="181" class="small">Login, workspace, coach API</text><rect x="678" y="132" width="250" height="68" rx="10" fill="#fff" stroke="#bdcada"/><text x="694" y="161" class="title">SQLite</text><text x="694" y="181" class="small">Sessions, notes, actions, turns</text><rect x="345" y="253" width="250" height="68" rx="10" fill="#fff" stroke="#bdcada"/><text x="361" y="282" class="title">Offline coach</text><text x="361" y="302" class="small">Deterministic and credential-free</text><rect x="678" y="253" width="250" height="68" rx="10" fill="#fff" stroke="#bdcada"/><rect x="692" y="269" width="36" height="30" rx="4" fill="#e4efe8" stroke="#7c9d89"/><path d="M699 276h22m-22 7h22m-22 7h14" stroke="#4d715d" stroke-width="1.5"/><text x="743" y="282" class="title">Ollama on loopback</text><text x="743" y="302" class="small">Optional local language model</text>
+<text x="30" y="342" class="small">The local model runs only when configured. Off-the-record turns use no saved context and write no transcript.</text>
+</svg>
