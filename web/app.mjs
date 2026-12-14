@@ -89,6 +89,8 @@ async function changeEntry(id, value) {
 }
 
 function showLogin() {
+  ephemeral = [];
+  chat.replaceChildren();
   $("#workspace").hidden = $("#logout").hidden = true;
   $("#login").hidden = false;
   $("#login-form").reset();
@@ -165,7 +167,6 @@ $("#clear-chat").addEventListener("click", () => {
 });
 $("#logout").addEventListener("click", () => attempt(async () => {
   await request("logout", {});
-  ephemeral = [];
   showLogin();
 }));
 
