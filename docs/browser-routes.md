@@ -1,0 +1,41 @@
+# Original browser routes
+
+Parameters start with `:`. A `*` matches the rest of the path for legacy redirects. The offline preview uses hash navigation to reproduce workspace destinations inside a single HTML file.
+
+- `/`
+- `/:tenant/app`
+- `/:tenant/app/admin`
+- `/:tenant/app/admin/audit`
+- `/:tenant/app/admin/principals`
+- `/:tenant/app/admin/settings`
+- `/:tenant/app/admin/usage`
+- `/:tenant/app/eir`
+- `/:tenant/app/eir/eirs`
+- `/:tenant/app/eir/inbox`
+- `/:tenant/app/eir/lessons`
+- `/:tenant/app/eir/personas`
+- `/:tenant/app/eir/personas/:personaId`
+- `/:tenant/app/eir/personas/new`
+- `/:tenant/app/eir/reviews`
+- `/:tenant/app/program`
+- `/:tenant/app/program/assignments`
+- `/:tenant/app/program/escalations`
+- `/:tenant/app/program/portfolio`
+- `/:tenant/app/program/resources`
+- `/:tenant/app/program/ventures`
+- `/:tenant/app/v/:ventureId`
+- `/:tenant/app/v/:ventureId/c/:sessionId`
+- `/:tenant/app/v/:ventureId/documents`
+- `/:tenant/app/v/:ventureId/help`
+- `/:tenant/app/v/:ventureId/knowledge`
+- `/:tenant/app/v/:ventureId/path`
+- `/:tenant/app/v/:ventureId/recordings`
+- `/:tenant/app/v/:ventureId/recordings/:recordingId`
+- `/:tenant/app/v/:ventureId/settings`
+- `/:tenant/app/v/:ventureId/team`
+- `/:tenant/app/ventures`
+- `/:tenant/app/ventures/:ventureId`
+- `/:tenant/app/ventures/:ventureId/*`
+- `/admin`
+- `/admin/*`
+- `/sign-in`

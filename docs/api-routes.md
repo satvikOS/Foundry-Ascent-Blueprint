@@ -140,3 +140,16 @@ All paths are relative to `/api/v1`. This inventory describes the original servi
 | GET | `/_local/objects/:token` | public | none |
 | PUT | `/_local/recordings/:token` | public | none |
 | GET | `/_local/recordings/:token` | public | none |
+
+## First integration paths
+
+| Task | Original request sequence | What the maintainer should preserve |
+| --- | --- | --- |
+| Sign in and choose a workspace | `POST /auth/sign-in`, `GET /me`, `GET /ventures` | Sign-in accepts an `accessCode` string. Use the session cookie and enforce membership server side. |
+| Start and resume a conversation | `POST /ventures/:id/sessions`, `POST /sessions/:id/turns`, `GET /sessions/:id` | Preserve saved and ephemeral modes and the API's server-sent event stream for coaching turns. |
+| Review context and progress | `GET /ventures/:id/memory`, `GET /ventures/:id/notebook`, `GET /ventures/:id/path`, `PATCH /ventures/:id/path/steps/:stepId` | Keep view, correction and deletion tied to the same authenticated venture scope. |
+| Upload a document | `POST /ventures/:id/documents`, upload to the issued URL, `POST /documents/:id/complete` | Verify ownership before issuing the upload URL and before indexing or serving results. |
+| Ask for human help | `POST /ventures/:id/escalations`, `GET /inbox/escalations`, `PATCH /escalations/:id` | Record founder consent and expose the request to the assigned staff only. |
+| Start and end a call | `GET /ventures/:id/call-config`, `POST /sessions/:id/calls`, `POST /calls/:id/end` | Verify identity and enabled media before issuing any short-lived call credentials. |
+
+For full request and response schemas, authorized maintainers can open `packages/contracts/src/api.ts` and the corresponding handlers under `apps/api/src/routes/` in the original private repository. The route inventory covers the registered HTTP methods and names. It does not include full payload schemas or provider callbacks outside this service.

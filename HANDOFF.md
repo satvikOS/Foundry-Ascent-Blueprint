@@ -1,6 +1,6 @@
 # Foundry Ascent handoff for Ain
 
-This package contains a public, simplified source repository and a navigable interface reference for the Foundry Ascent virtual EIR platform. The reference uses synthetic sample data. It presents the original landing, sign-in and workspace structure, including founder, EIR, program and admin navigation. It is an approximation of the production interface and its controls are illustrative.
+This package contains a public, simplified source repository and a navigable interface reference for the Foundry Ascent virtual EIR platform. The reference uses synthetic sample data. It presents the original landing, sign-in and workspace structure, including founder, EIR, program and admin navigation. It approximates the production interface and its controls are illustrative. The [screenshot gallery](docs/interface.html) captures the original interface using synthetic test data.
 
 ## Start here
 
@@ -12,7 +12,7 @@ This package contains a public, simplified source repository and a navigable int
 
 The starter supports founder login, venture profile, goal, notes, actions, saved chat, private turns, and optional local model inference. It is a teaching starter, not the production system. The preview demonstrates the shell and feature locations. Voice, video, staff administration, document ingestion, search, escalations and the complete original API require implementation and service integration. The retired deployment cannot be assumed available.
 
-The original API inventory is in [docs/api-routes.md](docs/api-routes.md), with machine-readable entries in [docs/api-routes.json](docs/api-routes.json). Each path is relative to `/api/v1`; session and idempotency columns document the original registration. The starter uses its own `/api` routes and does not claim compatibility with those production endpoints. The production frontend route structure included `/:tenant/app/v/:ventureId` for venture workspaces, `/:tenant/app/v/:ventureId/c/:sessionId` for conversations, and `/:tenant/app/eir`, `/:tenant/app/program`, and `/:tenant/app/admin` for staff workspaces.
+The original API inventory is in [docs/api-routes.md](docs/api-routes.md), with machine-readable entries in [docs/api-routes.json](docs/api-routes.json). Each path is relative to `/api/v1`; session and idempotency columns document the original registration. The starter uses its own `/api` routes and does not claim compatibility with those production endpoints. The [original browser route inventory](docs/browser-routes.md) includes `/:tenant/app/v/:ventureId` for venture workspaces, `/:tenant/app/v/:ventureId/c/:sessionId` for conversations, and `/:tenant/app/eir`, `/:tenant/app/program`, and `/:tenant/app/admin` for staff workspaces.
 
 ## Configuration and API keys
 

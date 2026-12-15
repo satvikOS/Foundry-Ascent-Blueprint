@@ -56,3 +56,17 @@ Each stage should pass before starting the next.
 | 7. Operations | Add alarms, SNS notifications, redacted audit events, a spend ledger, backup ownership and smoke tests. Deploy with bounded roles. | Exercise a failed deploy, a rollback, a restore and the shutdown runbook. |
 
 See [the resource map](resources.md) for the role of each dependency. Use a fresh naming namespace and create new provider credentials. The historical endpoint and credential material are unnecessary for a rebuild.
+
+### Configure integrations in a new AWS account
+
+The preview and offline starter require no API keys. For a production rebuild, create the roles and secrets inside Ain’s environment and wire them to the backend before enabling media or hosted inference.
+
+| Integration | Configuration to supply | Verification |
+| --- | --- | --- |
+| Deployment | AWS account and Region, plus a GitHub OIDC role scoped to the new repository and deployment environment. Use roles with short-lived credentials. | Confirm the development workflow can deploy only its intended resources. |
+| PostgreSQL | Set the cluster identifier and database name for the RDS Data API. Reference an AWS Secrets Manager secret for the application database role. Give the migration task a separate role. | Sign in with a throwaway account, verify row isolation across ventures, and test rollback with synthetic data. |
+| Bedrock | Set `MODEL_PROVIDER=bedrock`, `BEDROCK_REGION`, `MODEL_PRIMARY_ID`, `MODEL_FALLBACK_ID` and `MODEL_EMBEDDINGS_ID` for models enabled in your account. The runtime role authorizes model calls. | Exercise the primary and fallback models and confirm request limits before loading venture data. |
+| ElevenLabs | Create a restricted provider key and save it server side in Secrets Manager. For the former adapter, use a JSON secret with an `apiKey` field and set the ElevenLabs secret reference and voice in deployment configuration. | Test one short stock-voice sample, then exercise the Polly fallback. |
+| HeyGen LiveAvatar | Create a restricted provider key in Ain’s vendor account. Store it in a JSON secret with an `apiKey` field, set the deployment’s HeyGen secret reference and configure the selected avatar. | Turn the feature on for a synthetic test account and verify the end-call and interruption flows. |
+
+Enter secret values using the provider and AWS consoles, or inject them through a restricted deployment workflow. The application role needs access to the specific secret resources, and the browser only receives the short-lived media session credentials it needs. Rotate provider keys by creating a new one, updating the secret, exercising the relevant test flow and revoking the old key.
