@@ -1,5 +1,7 @@
 # Foundry Ascent Blueprint
 
+For the Ain handoff, open [START-HERE.html](START-HERE.html), explore the [interface reference](preview/index.html), and read the [handoff guide](HANDOFF.md). The original API routes are documented in [the route inventory](docs/api-routes.md). The preview and local starter are simplified and do not implement the full production system.
+
 A locally runnable version of Foundry Ascent’s founder workspace. It retains the original design tokens, venture coaching flow, date rules and document chunking. The local app uses Python and SQLite with no cloud account or metered API. The architecture guides describe how the original product ran on AWS.
 
 ![Runnable starter diagram](docs/diagrams/starter.svg)

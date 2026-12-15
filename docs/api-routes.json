@@ -1,0 +1,822 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "auth": "public",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/health",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/sign-in",
+    "auth": "public",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/auth/sign-out",
+    "auth": "public",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/me",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/me/veir-welcome/acknowledge",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/wake",
+    "auth": "public",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "PATCH",
+    "path": "/ventures/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/overview",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/student-profile",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "PATCH",
+    "path": "/ventures/:id/student-profile",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "DELETE",
+    "path": "/ventures/:id/student-profile",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/learning-log",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/learning-log",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "DELETE",
+    "path": "/ventures/:id/learning-log/:reflectionId",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/path",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/path/arc",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "PUT",
+    "path": "/ventures/:id/path/intake",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PATCH",
+    "path": "/ventures/:id/path/steps/:stepId",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/memory",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/memory/:id",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/memory",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PATCH",
+    "path": "/memory/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/memory/batch",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/memory/:id/history",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/escalations",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/escalations",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PATCH",
+    "path": "/escalations/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/inbox/escalations",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/team",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/team/invitations",
+    "auth": "session",
+    "idempotency": "secret"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/sessions",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/opener",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/opener",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/sessions",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/sessions",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/:id",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "PATCH",
+    "path": "/sessions/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "DELETE",
+    "path": "/sessions/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "DELETE",
+    "path": "/sessions/:id/digest",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:id/turns",
+    "auth": "session",
+    "idempotency": "turn"
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:id/end",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/turns/:id/feedback",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/turns/:id/evidence",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/documents",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/documents/:id/complete",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/documents/:id/upload",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/documents/:id/abandon",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/documents",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "DELETE",
+    "path": "/documents/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/documents/:id/file",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/sources/:sourceId/text",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/personas",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/personas/:id",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/releases",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/persona-releases/:id",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/persona-releases/:id/approve",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/persona-releases/:id/withdraw",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/suspend",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/resume",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/eir/reviews",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/eir/reviews/:turnId",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/eir/profiles",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/eir/candidates",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/eir/profiles",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PATCH",
+    "path": "/eir/profiles/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/test-turns",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/personas",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/personas/:id/consents",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/consents",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/consents/:id/revoke",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/consents/:id/withdraw-scope",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/personas/:id/twin",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "PATCH",
+    "path": "/personas/:id/twin/:kind",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/personas/:id/embodiment",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "PATCH",
+    "path": "/personas/:id/embodiment",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/ventures/:id/assignment",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/personas/:id/knowledge",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/knowledge",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/knowledge/uploads",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/knowledge/:sourceId/complete",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PATCH",
+    "path": "/personas/:id/knowledge/:sourceId",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "DELETE",
+    "path": "/personas/:id/knowledge/:sourceId",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/personas/:id/lessons",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/personas/:id/lessons",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/lessons",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/lessons/:id/actions",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/program/portfolio",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/program/ventures",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/program/ventures",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PATCH",
+    "path": "/program/ventures/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/program/resources",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/program/resources",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PATCH",
+    "path": "/program/resources/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/program/escalations",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/program/assignees",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/program/escalations/:id/route",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/principals",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/principals",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/principals/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/admin/principals/:id/access-codes",
+    "auth": "session",
+    "idempotency": "secret"
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin/access-codes/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/settings",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/settings",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/audit",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/usage",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/admin/insights",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/notebook",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "PATCH",
+    "path": "/ventures/:id/notebook",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/veir",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/ventures/:id/call-config",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/avatar-session",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/speech",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/:id/face/speak",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/:id/face/say",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/:id/face/interrupt",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/:id/face/end",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:id/calls",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/calls/:id",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/:id/stt-grant",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/:id/heartbeat",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/:id/end",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/notice/acknowledge",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/turns/:id/interrupt",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "POST",
+    "path": "/calls/:id/recordings",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "POST",
+    "path": "/recordings/:id/complete",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "GET",
+    "path": "/recordings",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/recordings/:id/playback",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "GET",
+    "path": "/recordings/:id/download",
+    "auth": "session",
+    "idempotency": "none"
+  },
+  {
+    "method": "DELETE",
+    "path": "/recordings/:id",
+    "auth": "session",
+    "idempotency": "standard"
+  },
+  {
+    "method": "PUT",
+    "path": "/_local/uploads/:token",
+    "auth": "public",
+    "idempotency": "none",
+    "developmentOnly": true
+  },
+  {
+    "method": "GET",
+    "path": "/_local/objects/:token",
+    "auth": "public",
+    "idempotency": "none",
+    "developmentOnly": true
+  },
+  {
+    "method": "PUT",
+    "path": "/_local/recordings/:token",
+    "auth": "public",
+    "idempotency": "none",
+    "developmentOnly": true
+  },
+  {
+    "method": "GET",
+    "path": "/_local/recordings/:token",
+    "auth": "public",
+    "idempotency": "none",
+    "developmentOnly": true
+  }
+]
